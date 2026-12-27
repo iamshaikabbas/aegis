@@ -40,12 +40,14 @@ class OllamaProvider(AIProvider):
     def _messages(
         self,
         prompt: str,
+        history: list[dict[str, str]] | None = None,
     ) -> list[dict[str, str]]:
         return [
             {
                 "role": "system",
                 "content": SYSTEM_PROMPT,
             },
+            *(history or []),
             {
                 "role": "user",
                 "content": prompt,
@@ -55,11 +57,12 @@ class OllamaProvider(AIProvider):
     def chat(
         self,
         prompt: str,
+        history: list[dict[str, str]] | None = None,
     ) -> str:
 
         response = chat(
             model=settings.default_model,
-            messages=self._messages(prompt),
+            messages=self._messages(prompt, history),
         )
 
         return response["message"]["content"]
@@ -67,11 +70,12 @@ class OllamaProvider(AIProvider):
     def stream_chat(
         self,
         prompt: str,
+        history: list[dict[str, str]] | None = None,
     ) -> Generator[str, None, None]:
 
         stream = chat(
             model=settings.default_model,
-            messages=self._messages(prompt),
+            messages=self._messages(prompt, history),
             stream=True,
         )
 

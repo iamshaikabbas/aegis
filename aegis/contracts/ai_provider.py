@@ -15,6 +15,7 @@ class AIProvider(ABC):
     def chat(
         self,
         prompt: str,
+        history: list[dict[str, str]] | None = None,
     ) -> str:
         ...
 
@@ -22,5 +23,6 @@ class AIProvider(ABC):
     def stream_chat(
         self,
         prompt: str,
+        history: list[dict[str, str]] | None = None,
     ) -> Generator[str, None, None]:
         ...

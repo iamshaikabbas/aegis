@@ -16,12 +16,13 @@ class ChatService:
         provider: str | None = None,
     ) -> str:
         memory = session_manager.get(session_id)
+        history = memory.history()
 
         memory.add_user(message)
 
         response = ai_manager.provider(provider).chat(
-            message=message,
-            history=memory.history(),
+            prompt=message,
+            history=history,
         )
 
         memory.add_assistant(response)

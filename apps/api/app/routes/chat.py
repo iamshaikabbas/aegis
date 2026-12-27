@@ -17,6 +17,9 @@ def chat(request: ChatRequest):
         provider=request.provider,
     )
 
+    conversation_memory.add_user(request.message)
+    conversation_memory.add_assistant(response)
+
     return {
         "provider": request.provider or "ollama",
         "memory_size": len(conversation_memory.history()),

@@ -24,6 +24,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 ### Changed
 - Fixed the unused re-export in `aegis/models/__init__.py`.
 - Wired plugin initialize/shutdown hooks into application startup and shutdown.
+- Fixed session chat provider arguments and enabled conversation history in
+  `OllamaProvider` and `AIProvider`.
+- Recorded chat turns in `conversation_memory` so `memory_size` is accurate.
 
 ---
 
