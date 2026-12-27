@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from aegis.plugins import plugin_manager
 from apps.api.app.bootstrap import bootstrap
 
 from apps.api.app.routes.chat import (
@@ -37,6 +38,7 @@ from apps.api.app.routes.session_chat import (
 async def lifespan(app: FastAPI):
     bootstrap()
     yield
+    plugin_manager.shutdown()
 
 
 app = FastAPI(

@@ -30,6 +30,8 @@ def bootstrap() -> None:
     # Register built-in plugins
     plugin_manager.register(SystemPlugin())
 
+    plugin_manager.initialize()
+
     lifecycle.start()
 
     state.initialized = True
