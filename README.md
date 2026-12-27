@@ -94,6 +94,29 @@ The project is under active development.
 
 ---
 
+## Quick Start
+
+Requirements: Python 3.14+, [uv](https://docs.astral.sh/uv/), and
+[Ollama](https://ollama.com/).
+
+```bash
+git clone https://github.com/iamshaikabbas/aegis.git
+cd aegis
+uv sync --group dev
+cp config/.env.example config/.env   # fill in local values; never commit config/.env
+ollama pull llama3.2:3b
+uv run uvicorn apps.api.main:app --reload
+```
+
+Open `http://127.0.0.1:8000/docs` for the interactive API docs, or run
+`docker compose up --build` to start the API and Ollama together.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for checks and development workflow,
+[docs/API.md](docs/API.md) for endpoints, and [docs/SECURITY.md](docs/SECURITY.md)
+before deploying.
+
+---
+
 ## Architecture
 
 ```
